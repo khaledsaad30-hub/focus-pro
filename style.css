@@ -24,7 +24,8 @@ footer{border-top:1px solid var(--line);padding-block:1rem;color:var(--muted);fo
 h1,h2,h3,p{margin:0 0 .7rem}
 h1{font-size:clamp(1.9rem,6vw,4.05rem);line-height:1.15;letter-spacing:-.04em}
 h2{font-size:clamp(1.2rem,4vw,1.85rem)}
-.hero{display:grid;grid-template-columns:1.5fr 1fr;min-height:385px;align-items:center;gap:20px;border:1px solid #3c4150;background:linear-gradient(115deg,#191e2ae0,#151820);padding:clamp(1.15rem,5vw,4rem);border-radius:1.45rem;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:385px;align-items:center;gap:20px;border:1px solid #3c4150;background:linear-gradient(115deg,#191e2ae0,#151820);padding:clamp(1.15rem,5vw,4rem);border-radius:1.45rem;overflow:hidden}
+.hero h1{font-size:clamp(2rem,5.3vw,3.75rem);line-height:1.22;letter-spacing:normal;text-wrap:balance}
 .hero p{color:var(--muted);max-width:510px;margin-block:1.2rem}
 .hero strong,.eyebrow{color:var(--gold)}
 .eyebrow{font-size:.86rem;font-weight:bold;letter-spacing:.05em}
@@ -79,4 +80,6 @@ summary{cursor:pointer;color:var(--gold);padding:.4rem 0}
 .game-card{gap:.48rem}
 .game-art{position:relative;display:block;direction:ltr;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:.48rem;background:#152031}
 .game-art-sheet{display:block;position:absolute;max-width:none}
-.hero .hero-reward{margin-block:.35rem 1rem}
+.hero .hero-reward{margin-block:.35rem 1rem;font-size:.88rem}
+.challenge-art{max-width:340px;margin-block-end:1rem}
+@media(max-width:620px){.hero h1{font-size:clamp(1.8rem,7.2vw,2.5rem)}.hero-game{display:none}.hero p{margin-block:.8rem}.game-card{min-width:0;overflow-wrap:anywhere}}

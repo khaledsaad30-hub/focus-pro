@@ -46,24 +46,27 @@ function share(message,url=location.href){
  if(location.protocol==='file:')return txt('p','تتوفر مشاركة روابط التحديات بعد فتح النسخة المنشورة.','muted');
  return el('a',{class:'button',href:'https://wa.me/?text='+encodeURIComponent('مجد الخلدون للتحدي | Khldwn Mind PRO\n'+message+'\n'+url),target:'_blank',rel:'noopener noreferrer'},'شارك عبر واتساب');
 }
-function gameCard(g){
+function gameArtwork(g, className='game-art', alt=''){
  const index=artIndex.get(g.id),columns=8,rows=Math.ceil(all.length/columns);
- const image=el('img',{class:'game-art-sheet',src:'./game-art.webp',alt:'',width:'2560',height:'1620',decoding:'async'});
+ const image=el('img',{class:'game-art-sheet',src:'./game-art.webp',alt,width:'2560',height:'1620',decoding:'async'});
  image.style.width=(columns*100)+'%';
  image.style.height=(rows*100)+'%';
  image.style.left=-(index%columns)*100+'%';
  image.style.top=-Math.floor(index/columns)*100+'%';
+ return el('span',{class:className},image);
+}
+function gameCard(g){
  return el('a',{class:'card game-card',href:gameUrl(g)},[
-  txt('small',g.group),txt('strong',g.title),el('span',{class:'game-art'},image),txt('small',g.rule)
+  txt('small',g.group),txt('strong',g.title),gameArtwork(g),txt('small',g.rule)
  ]);
 }
 function home(){
  const art=el('div',{class:'hero-game','aria-hidden':'true'},['♞','3','◆','7','●','♜','2','▲','8','◇','5','♛','■','1','♟','✦'].map(x=>txt('span',x)));
  const hero=el('section',{class:'hero'},[
   el('div',{},[
-   el('h1',{},['مجد الخلدون ',txt('strong','للتحدي')]),
+   el('h1',{},['اختبر ذكاءك واكسب خصم ',txt('strong','5% و10%'),' من متجر خلدون']),
    txt('p','تحدَّ بذكائك واربح مع خلدون. العب الشطرنج والسودوكو، ودرّب الذاكرة والتركيز ضمن برنامج شخصي مجاني لمدة 90 يومًا.'),
-   el('p',{class:'hero-reward'},[txt('strong','اكسب خصم 5% أو 10%'), ' عند تفعيل المكافآت.']),
+   txt('p','المكافآت غير مفعّلة حاليًا.','hero-reward'),
    row(link('ابدأ التدريب','#training','button primary'),link('استكشف الألعاب','#library','button'))
   ]),art]);
  main.append(hero,el('section',{class:'section'},[txt('h2','اختر أول تحدٍّ'),el('div',{class:'cards'},['chess','sudoku','visual','maze'].map(id=>gameCard(byId.get(id))))]),panel(txt('h2','اكتشف عالم خلدون'),txt('p','تعرّف على أدوات المتجر وجرّب تحدّي المنتج الغامض.','muted'),row(link('استكشف منتجات المتجر','#store','button'),merchant('زر متجر خلدون'))));
@@ -107,7 +110,7 @@ function play([id,encodedLevel,encodedSeed,mode='free']){
  function later(fn,ms){const timer=setTimeout(()=>{timers.delete(timer);if(!signal.aborted)fn();},ms);timers.add(timer);return timer;}
  let previous=performance.now();
  const feedback=el('p',{class:'feedback',role:'status'}), explanation=el('div',{class:'solution',hidden:''});
- const playbox=panel(txt('p',game.rule));
+ const playbox=panel(gameArtwork(game,'game-art challenge-art','صورة تحدّي '+game.title),txt('p',game.rule));
  const select=el('select',{'aria-label':'الصعوبة'},levels.map((name,i)=>el('option',{value:String(i+1)},name)));
  select.value=String(level);
  select.addEventListener('change',()=>navigate(makeUrl(id,select.value,seed,'free')));
