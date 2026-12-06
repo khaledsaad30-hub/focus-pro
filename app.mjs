@@ -4,6 +4,7 @@ import {blank,parse,recommended,metrics,dateKey} from './state.mjs';
 
 const all=[...boardGames,...games], byId=new Map(all.map(g=>[g.id,g]));
 const groups=[...new Set(all.map(g=>g.group))];
+const artIndex=new Map(all.map((g,i)=>[g.id,i]));
 const main=document.querySelector('main'), key='KhldwnMindPRO.v1';
 const store='https://salla.sa/khldwn';
 let state=blank(),storageWarning='',controller,context;
@@ -43,13 +44,28 @@ function merchant(name,url=store){
 }
 function share(message,url=location.href){
  if(location.protocol==='file:')return txt('p','تتوفر مشاركة روابط التحديات بعد فتح النسخة المنشورة.','muted');
- return el('a',{class:'button',href:'https://wa.me/?text='+encodeURIComponent('نادي خلدون للعقل | Khldwn Mind PRO\n'+message+'\n'+url),target:'_blank',rel:'noopener noreferrer'},'شارك عبر واتساب');
+ return el('a',{class:'button',href:'https://wa.me/?text='+encodeURIComponent('مجد الخلدون للتحدي | Khldwn Mind PRO\n'+message+'\n'+url),target:'_blank',rel:'noopener noreferrer'},'شارك عبر واتساب');
 }
-function gameCard(g){return el('a',{class:'card',href:gameUrl(g)},[txt('small',g.group),txt('strong',g.title),txt('small',g.rule)]);}
+function gameCard(g){
+ const index=artIndex.get(g.id),columns=8,rows=Math.ceil(all.length/columns);
+ const image=el('img',{class:'game-art-sheet',src:'./game-art.webp',alt:'',width:'2560',height:'1620',decoding:'async'});
+ image.style.width=(columns*100)+'%';
+ image.style.height=(rows*100)+'%';
+ image.style.left=-(index%columns)*100+'%';
+ image.style.top=-Math.floor(index/columns)*100+'%';
+ return el('a',{class:'card game-card',href:gameUrl(g)},[
+  txt('small',g.group),txt('strong',g.title),el('span',{class:'game-art'},image),txt('small',g.rule)
+ ]);
+}
 function home(){
  const art=el('div',{class:'hero-game','aria-hidden':'true'},['♞','3','◆','7','●','♜','2','▲','8','◇','5','♛','■','1','♟','✦'].map(x=>txt('span',x)));
  const hero=el('section',{class:'hero'},[
-  el('div',{},[txt('div','KHLDWN MIND PRO','eyebrow'),el('h1',{},['نادي خلدون ',txt('strong','للعقل')]),txt('p','تحدَّ ذكاءك واربح مع خلدون. العب الشطرنج والسودوكو، ودرّب الذاكرة والتركيز ضمن برنامج شخصي لمدة 90 يوماً.'),row(link('ابدأ التدريب','#training','button primary'),link('استكشف الألعاب','#library','button'))]),art]);
+  el('div',{},[
+   el('h1',{},['مجد الخلدون ',txt('strong','للتحدي')]),
+   txt('p','تحدَّ بذكائك واربح مع خلدون. العب الشطرنج والسودوكو، ودرّب الذاكرة والتركيز ضمن برنامج شخصي مجاني لمدة 90 يومًا.'),
+   el('p',{class:'hero-reward'},[txt('strong','اكسب خصم 5% أو 10%'), ' عند تفعيل المكافآت.']),
+   row(link('ابدأ التدريب','#training','button primary'),link('استكشف الألعاب','#library','button'))
+  ]),art]);
  main.append(hero,el('section',{class:'section'},[txt('h2','اختر أول تحدٍّ'),el('div',{class:'cards'},['chess','sudoku','visual','maze'].map(id=>gameCard(byId.get(id))))]),panel(txt('h2','اكتشف عالم خلدون'),txt('p','تعرّف على أدوات المتجر وجرّب تحدّي المنتج الغامض.','muted'),row(link('استكشف منتجات المتجر','#store','button'),merchant('زر متجر خلدون'))));
 }
 function library(){
