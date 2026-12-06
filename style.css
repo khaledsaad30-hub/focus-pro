@@ -75,7 +75,7 @@ summary{cursor:pointer;color:var(--gold);padding:.4rem 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .product-image{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f2eee6;border-radius:.6rem;margin-bottom:.65rem}
 .product-image[hidden]{display:none}
-.store-logo{object-fit:cover;background:#292f3b}
+.store-logo{width:clamp(92px,16vw,112px);height:auto;aspect-ratio:134/54;object-fit:contain;background:#151413}
 
 .game-card{gap:.48rem}
 .game-art{position:relative;display:block;direction:ltr;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:.48rem;background:#152031}
