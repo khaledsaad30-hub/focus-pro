@@ -118,13 +118,13 @@ function play([id,encodedLevel,encodedSeed,mode='free']){
   const next=mode==='free'?recommended(state.entries,id):level;
   navigate(makeUrl(id,next,fresh()));
  });
- const shareSlot=el('div',{},share('جرّب تحدّي '+game.title+' · '+levels[level-1],location.origin+location.pathname+makeUrl(id,level,seed)));
+ const shareSlot=el('div',{},share('جرّب تحدّي '+game.title+' · '+levels[level-1],location.origin+location.pathname+'?lang=ar'+makeUrl(id,level,seed)));
  main.append(row(link('كل الألعاب','#library'),'الصعوبة',select,more),playbox,feedback,explanation,shareSlot);
  function record(ok,answer){
   const now=performance.now(),entry={id,level,seed,ok,answer:String(answer).slice(0,200),mode:mode.slice(0,80),at:Date.now(),ms:Math.min(86400000,Math.max(0,now-previous))};previous=now;
   state.entries.push(entry);if(state.entries.length>30000)state.entries.shift();save();
   const savedResult=ok?'أنهيت تحدّي '+game.title+' بنجاح':'جرّبت تحدّي '+game.title;
-  shareSlot.replaceChildren(share(savedResult+' · مستوى '+levels[level-1],location.origin+location.pathname+makeUrl(id,level,seed)));
+  shareSlot.replaceChildren(share(savedResult+' · مستوى '+levels[level-1],location.origin+location.pathname+'?lang=ar'+makeUrl(id,level,seed)));
   if(state.sound)sound(ok?640:220);
  }
  function mark(message,ok){
